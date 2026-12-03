@@ -17,6 +17,7 @@ use tokio::sync::watch;
 use tokio_util::sync::CancellationToken;
 
 use crate::application::Application;
+use crate::background::{self, BackgroundResponse};
 use crate::config::{APP_ID, PROFILE};
 use crate::constants::packet_log_path;
 use crate::dbus;
@@ -657,7 +658,7 @@ impl Window {
                                 .obj()
                                 .portal_request_background(None)
                                 .await
-                                .map(|it| it.run_in_background())
+                                .map(|it| it.run_in_background)
                                 .unwrap_or_default();
 
                             if is_run_in_background && !is_run_in_background_allowed {
@@ -698,7 +699,7 @@ impl Window {
                                 .obj()
                                 .portal_request_background(Some(is_auto_start))
                                 .await
-                                .map(|it| it.auto_start())
+                                .map(|it| it.auto_start)
                                 .unwrap_or_default();
 
                             if is_auto_start && !is_auto_start_allowed {
@@ -991,7 +992,10 @@ impl Window {
         ));
     }
 
-    async fn portal_request_background(&self, auto_start: Option<bool>) -> Option<Background> {
+    async fn portal_request_background(
+        &self,
+        auto_start: Option<bool>,
+    ) -> Option<BackgroundResponse> {
         let imp = self.imp();
 
         let mut request = Background::request()
@@ -1007,22 +1011,52 @@ impl Window {
             }
         }
 
-        let response = request.send().await.and_then(|it| it.response());
+        let response = match request.send().await.and_then(|it| it.response()) {
+            Ok(response) => Ok(BackgroundResponse {
+                run_in_background: response.run_in_background(),
+                auto_start: response.auto_start(),
+            }),
+            Err(err) if background::is_portal_not_found(&err) => {
+                let is_sandboxed = ashpd::is_sandboxed();
+                let autostart_dir = background::autostart_dir();
+                tracing::info!(
+                    ?err,
+                    is_sandboxed,
+                    "Background portal unavailable; using fallback"
+                );
+                background::handle_background_fallback(
+                    autostart_dir.as_deref(),
+                    APP_ID,
+                    "Packet",
+                    "packet --background",
+                    auto_start,
+                    is_sandboxed,
+                )
+                .inspect_err(|fallback_err| {
+                    tracing::warn!("Background fallback failed: {fallback_err:#}");
+                })
+                .map_err(|_| ())
+            }
+            Err(err) => {
+                tracing::warn!("Background request denied: {:#}", err);
+                Err(())
+            }
+        };
 
         match response {
             Ok(response) => {
                 self.imp()
                     .is_background_allowed
-                    .replace(response.run_in_background());
+                    .replace(response.run_in_background);
 
-                if !response.run_in_background() {
+                if !response.run_in_background {
                     let _g = SignalBlockGuard::new(
                         &*imp.run_in_background_switch,
                         &imp.run_in_background_switch_handler_id,
                     );
                     _ = imp.settings.set_boolean("run-in-background", false);
                 }
-                if auto_start.is_some_and(|req| req && !response.auto_start()) {
+                if auto_start.is_some_and(|req| req && !response.auto_start) {
                     let _g = SignalBlockGuard::new(
                         &*imp.auto_start_switch,
                         &imp.auto_start_switch_handler_id,
@@ -1032,9 +1066,7 @@ impl Window {
 
                 Some(response)
             }
-            Err(err) => {
-                tracing::warn!("Background request denied: {:#}", err);
-
+            Err(()) => {
                 imp.is_background_allowed.replace(false);
 
                 {
@@ -1067,7 +1099,7 @@ impl Window {
             self,
             async move {
                 if let Some(response) = this.portal_request_background(None).await
-                    && response.run_in_background()
+                    && response.run_in_background
                 {
                     tracing::debug!(?response, "Background request successful");
                 } else {
