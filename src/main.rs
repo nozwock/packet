@@ -1,4 +1,5 @@
 mod application;
+mod background;
 #[rustfmt::skip]
 mod config;
 mod constants;
