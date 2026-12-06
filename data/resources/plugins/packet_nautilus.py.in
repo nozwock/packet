@@ -1,9 +1,10 @@
 import gettext
 import locale
+import os
 import subprocess
 import sys
 from pathlib import Path
-from typing import Any, List
+from typing import Any, Iterator, List
 
 import dbus
 import gi
@@ -20,6 +21,33 @@ def log(*vals: Any):
     print("Packet:", *vals, file=sys.stderr)
 
 
+def flatpak_installations() -> Iterator[Path]:
+    """Default user and system Flatpak installations."""
+    data_home = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
+    yield data_home / "flatpak"
+    yield Path("/var/lib/flatpak")
+
+
+def flatpak_location(ref: str) -> Path | None:
+    # Looking in the default installations through their "current/active" links avoids spawning `flatpak info`, which
+    # costs a process on every start of Nautilus (~25 ms before its first window).
+    for installation in flatpak_installations():
+        for pattern in (f"app/{ref}/current/active", f"runtime/{ref}/*/*/active"):
+            for location in sorted(installation.glob(pattern)):
+                if location.is_dir():
+                    return location
+
+    # Other installations (/etc/flatpak/installations.d) are only known to flatpak itself.
+    try:
+        info = subprocess.run(
+            ["flatpak", "info", "-l", ref], capture_output=True, check=True
+        )
+    except Exception:
+        return None
+
+    return Path(info.stdout.decode().strip())
+
+
 # TODO: Maybe have a separate gettext package for plugin scripts that gets
 # copied over alongside the script. Seems more robust?
 def init_i18n() -> gettext.NullTranslations | gettext.GNUTranslations:
@@ -33,17 +61,19 @@ def init_i18n() -> gettext.NullTranslations | gettext.GNUTranslations:
     ]
     (lang, enc) = locale.getlocale()
 
-    flatpak_info = None
-    try:
-        flatpak_info = subprocess.run(
-            ["flatpak", "info", "-l", APP_ID], capture_output=True, check=True
-        )
-    except Exception:
-        pass
+    app_location = flatpak_location(APP_ID)
+    if app_location:
+        locale_dirs.append(app_location / "files" / "share" / "locale")
 
-    if flatpak_info:
-        locale_dirs.append(
-            Path(flatpak_info.stdout.decode().strip()) / "files" / "share" / "locale"
+    # Flatpak moves translations into the `.Locale` extension, laid out as `<lang>/share/<lang>/LC_MESSAGES`.
+    # The app's `share/locale` only holds symlinks into the extension's mount point inside the sandbox, which
+    # don't resolve from the host, so each language directory of the extension is a locale dir of its own.
+    locale_extension_location = flatpak_location(f"{APP_ID}.Locale")
+    if locale_extension_location:
+        locale_dirs.extend(
+            lang_dir / "share"
+            for lang_dir in sorted((locale_extension_location / "files").iterdir())
+            if lang_dir.is_dir()
         )
 
     i18n = None
