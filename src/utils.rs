@@ -130,8 +130,40 @@ impl<O: glib::object::ObjectExt> Drop for SignalBlockGuard<'_, O> {
     }
 }
 
+/// Notification updates for the same id are sent from independent futures, each of
+/// which first awaits a portal proxy. Without ordering, an older update (e.g.
+/// "Receiving...") can land after a newer one (e.g. "Received") and overwrite it,
+/// leaving a stale persistent notification. To prevent that, every update is
+/// stamped with a per-id generation at call time, updates are sent one at a time,
+/// and any update that has been superseded by a newer one is dropped.
+static NOTIFICATION_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
+thread_local! {
+    static NOTIFICATION_GENERATIONS: RefCell<std::collections::HashMap<String, u64>> =
+        RefCell::new(Default::default());
+}
+
+fn next_notification_generation(id: &str) -> u64 {
+    NOTIFICATION_GENERATIONS.with_borrow_mut(|map| {
+        let generation = map.entry(id.to_string()).or_default();
+        *generation += 1;
+        *generation
+    })
+}
+
+fn is_latest_notification_generation(id: &str, generation: u64) -> bool {
+    NOTIFICATION_GENERATIONS.with_borrow(|map| map.get(id) == Some(&generation))
+}
+
 pub fn spawn_notification(id: String, notification: Notification) {
+    let generation = next_notification_generation(&id);
     glib::spawn_future_local(async move {
+        let _guard = NOTIFICATION_LOCK.lock().await;
+        if !is_latest_notification_generation(&id, generation) {
+            tracing::debug!(%id, "Skipping superseded notification update");
+            return;
+        }
+
         if let Err(err) = async move || -> anyhow::Result<()> {
             use ashpd::desktop::notification::*;
             let proxy = NotificationProxy::new().await?;
@@ -164,7 +196,14 @@ pub fn spawn_notification(id: String, notification: Notification) {
 }
 
 pub fn remove_notification(id: String) {
+    let generation = next_notification_generation(&id);
     glib::spawn_future_local(async move {
+        let _guard = NOTIFICATION_LOCK.lock().await;
+        if !is_latest_notification_generation(&id, generation) {
+            tracing::debug!(%id, "Skipping superseded notification removal");
+            return;
+        }
+
         _ = async move || -> anyhow::Result<()> {
             use ashpd::desktop::notification::*;
             let proxy = NotificationProxy::new().await?;
