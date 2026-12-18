@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: packet\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-16 21:06+0530\n"
-"PO-Revision-Date: 2026-01-21 13:22+0100\n"
-"Last-Translator: Milo Ivir <mail@mivirtype.de>\n"
+"POT-Creation-Date: 2026-10-03 00:32+0530\n"
+"PO-Revision-Date: 2026-12-19 00:23+0100\n"
+"Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: \n"
 "Language: hr\n"
 "MIME-Version: 1.0\n"
@@ -17,206 +17,248 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 3.10\n"
 
-#: data/resources/ui/shortcuts-dialog.blp:6
+#: src/shortcuts-dialog.blp:6
+msgctxt "shortcut window"
+msgid "Actions"
+msgstr "Radnje"
+
+#: src/shortcuts-dialog.blp:9
+msgctxt "shortcut window"
+msgid "Send To…"
+msgstr "Pošalji na …"
+
+#: src/shortcuts-dialog.blp:14
+msgctxt "shortcut window"
+msgid "Paste"
+msgstr "Umetni"
+
+#: src/shortcuts-dialog.blp:20
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Općenito"
 
-#: data/resources/ui/shortcuts-dialog.blp:9
+#: src/shortcuts-dialog.blp:23
 msgctxt "shortcut window"
 msgid "Show Help"
 msgstr "Prikaži pomoć"
 
-#: data/resources/ui/shortcuts-dialog.blp:14
+#: src/shortcuts-dialog.blp:28
 msgctxt "shortcut window"
 msgid "Open Menu"
 msgstr "Otvori izbornik"
 
-#: data/resources/ui/shortcuts-dialog.blp:19
+#: src/shortcuts-dialog.blp:33
 msgctxt "shortcut window"
 msgid "Open Preferences"
 msgstr "Otvori postavke"
 
-#: data/resources/ui/shortcuts-dialog.blp:24
+#: src/shortcuts-dialog.blp:38
+msgctxt "shortcut window"
+msgid "Shortcuts"
+msgstr "Prečaci"
+
+#: src/shortcuts-dialog.blp:43
 msgctxt "shortcut window"
 msgid "Close or Hide Window"
 msgstr "Zatvori ili sakrij prozor"
 
-#: data/resources/ui/shortcuts-dialog.blp:29
+#: src/shortcuts-dialog.blp:48
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Zatvori aplikaciju"
 
-#: data/resources/ui/window.blp:7
+#: src/window.blp:7
 msgid "_Preferences"
 msgstr "_Postavke"
 
-#: data/resources/ui/window.blp:12
+#: src/window.blp:12
 msgid "_Help"
 msgstr "Po_moć"
 
-#: data/resources/ui/window.blp:17
+#: src/window.blp:17
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovni prečaci"
 
-#: data/resources/ui/window.blp:22
+#: src/window.blp:22
 msgid "_About Packet"
 msgstr "_O aplikaciji Packet"
 
 #. Translators: The name should remain untranslated
-#: data/resources/ui/window.blp:38 data/resources/ui/window.blp:64
-#: data/resources/ui/window.blp:219 src/application.rs:249 src/main.rs:57
+#: src/window.blp:38 src/window.blp:64 src/window.blp:219
+#: src/application.rs:241 src/main.rs:72 src/tray.rs:26
 #: data/io.github.nozwock.Packet.desktop.in.in:2
 #: data/io.github.nozwock.Packet.metainfo.xml.in.in:6
 msgid "Packet"
 msgstr "Packet"
 
-#: data/resources/ui/window.blp:45
+#: src/window.blp:45
 msgid "About"
 msgstr "Informacije"
 
-#: data/resources/ui/window.blp:53
+#: src/window.blp:53
 msgid "Setting up Packet…"
 msgstr "Postavljanje aplikacije Packet …"
 
-#: data/resources/ui/window.blp:72
+#: src/window.blp:72
 msgid "Copy Log"
 msgstr "Kopiraj zapisnik"
 
-#: data/resources/ui/window.blp:79 data/resources/ui/window.blp:210
-#: data/resources/ui/window.blp:254
+#: src/window.blp:79 src/window.blp:210 src/window.blp:266 src/window.blp:331
 msgid "Main Menu"
 msgstr "Glavni izbornik"
 
-#: data/resources/ui/window.blp:87
+#: src/window.blp:87
 msgid "Couldn't Set Up"
 msgstr "Nije bilo moguće postaviti"
 
-#: data/resources/ui/window.blp:88
+#: src/window.blp:88
 msgid "An error occurred while trying to setup Packet"
 msgstr "Došlo je do greške prilikom pokušaja postavljanja aplikacje Packet"
 
-#: data/resources/ui/window.blp:93
+#: src/window.blp:93
 msgid "Try Again"
 msgstr "Pokušaj ponovo"
 
-#: data/resources/ui/window.blp:175
+#: src/window.blp:175
 msgid "Send To…"
 msgstr "Pošalji na …"
 
-#: data/resources/ui/window.blp:198
-#: data/io.github.nozwock.Packet.metainfo.xml.in.in:22
+#: src/window.blp:198 data/io.github.nozwock.Packet.metainfo.xml.in.in:22
 msgid "Main Page"
 msgstr "Glavna stranica"
 
-#: data/resources/ui/window.blp:220
+#: src/window.blp:220
 msgid "Add, or drop a file to send"
 msgstr "Dodaj ili ispusti datoteke za slanje"
 
-#: data/resources/ui/window.blp:227
+#: src/window.blp:232
 msgid "Add Files"
 msgstr "Dodaj datoteke"
 
-#: data/resources/ui/window.blp:242
+#: src/window.blp:242 src/window.blp:319
+msgid "Share Text"
+msgstr "Dijeli tekst"
+
+#: src/window.blp:254
 msgid "Selected Files Page"
 msgstr "Stranica odabranih datoteka"
 
-#: data/resources/ui/window.blp:283
+#: src/window.blp:295
 msgid "Add File"
 msgstr "Dodaj datoteku"
 
-#: data/resources/ui/window.blp:314
+#: src/window.blp:394
+msgid "Paste from clipboard"
+msgstr "Umetni iz međuspremnika"
+
+#: src/window.blp:403
+msgid "Clear text"
+msgstr "Izbriši tekst"
+
+#: src/window.blp:427
+msgid "Enter or paste text, or links to send"
+msgstr "Upiši ili umetni tekst ili poveznice za slanje"
+
+#: src/window.blp:450
 msgid "Select Recipients"
 msgstr "Odaberi primatelja"
 
-#: data/resources/ui/window.blp:337
+#: src/window.blp:473
 msgid "Refresh"
 msgstr "Osvježi"
 
-#: data/resources/ui/window.blp:385
+#: src/window.blp:521
 msgid "Looking for devices…"
 msgstr "Traženje uređaja …"
 
-#: data/resources/ui/window.blp:393 data/resources/ui/window.blp:512
+#: src/window.blp:529 src/window.blp:656
 msgid "Can't see the other device?"
 msgstr "Ne vidiš drugi uređaj?"
 
-#: data/resources/ui/window.blp:412
+#: src/window.blp:548
 msgid "Preferences"
 msgstr "Postavke"
 
-#: data/resources/ui/window.blp:417
+#: src/window.blp:553
 msgid "General"
 msgstr "Općenito"
 
-#: data/resources/ui/window.blp:420
+#: src/window.blp:556
 msgid "Device Name"
 msgstr "Ime uređaja"
 
-#: data/resources/ui/window.blp:425
+#: src/window.blp:561
 msgid "Visibility"
 msgstr "Vidljivost"
 
-#: data/resources/ui/window.blp:426
+#: src/window.blp:562
 msgid "Whether others can see this device"
 msgstr "Mogu li drugi vidjeti ovaj uređaj"
 
-#: data/resources/ui/window.blp:430
+#: src/window.blp:566
 msgid "Downloads Folder"
 msgstr "Mapa za preuzimanja"
 
-#: data/resources/ui/window.blp:436
+#: src/window.blp:572
 msgid "Pick download folder"
 msgstr "Odaberi mapu za preuzimanja"
 
-#: data/resources/ui/window.blp:447
+#: src/window.blp:583
 msgid "Run in Background"
 msgstr "Pokreni u pozadini"
 
-#: data/resources/ui/window.blp:448
+#: src/window.blp:584
 msgid "Allow running in the background"
 msgstr "Dozvoli pokretanje u pozadini."
 
-#: data/resources/ui/window.blp:452
+#: src/window.blp:588
 msgid "Auto Start"
 msgstr "Automatsko pokretanje"
 
-#: data/resources/ui/window.blp:453
+#: src/window.blp:589
 msgid "Start automatically at login"
 msgstr "Pokreni automatski prilikom prijave"
 
-#: data/resources/ui/window.blp:458
+#: src/window.blp:594
 msgid "Advanced"
 msgstr "Napredno"
 
-#: data/resources/ui/window.blp:461
+#: src/window.blp:597
 msgid "Nautilus Plugin"
 msgstr "Dodatak Nautilus"
 
-#: data/resources/ui/window.blp:462
+#: src/window.blp:598
 msgid "Integrate with Nautilus file menu"
 msgstr "Integriraj se s Nautilus izbornikom datoteka"
 
-#: data/resources/ui/window.blp:468
+#: src/window.blp:605
+msgid "Tray Icon"
+msgstr "Ikona aplikacije"
+
+#: src/window.blp:606
+msgid "Show tray icon in the system tray"
+msgstr "Prikaži ikonu aplikacije u traci sustava"
+
+#: src/window.blp:612
 msgid "Static Network Port"
 msgstr "Statički mrežni priključak"
 
 #. Translators: For whitelisting of the app.
-#: data/resources/ui/window.blp:470
+#: src/window.blp:614
 msgid "For whitelisting through a firewall"
 msgstr "Za stavljanje na popis dopuštenih kroz vatrozid"
 
-#: data/resources/ui/window.blp:475
+#: src/window.blp:619
 msgid "Port Number"
 msgstr "Broj priključka"
 
-#: data/resources/ui/window.blp:484
+#: src/window.blp:628
 msgid "Help"
 msgstr "Pomoć"
 
-#: data/resources/ui/window.blp:537
+#: src/window.blp:681
 msgid ""
 "Make sure both devices are connected to the same Wi-Fi network and have "
 "Bluetooth turned on"
@@ -224,12 +266,12 @@ msgstr ""
 "Provjeri jesu li oba uređaja povezana na istu Wi-Fi mrežu i imaju li "
 "uključen Bluetooth"
 
-#: data/resources/ui/window.blp:560
+#: src/window.blp:704
 msgid "Make sure the device is set to be visible to all nearby devices"
 msgstr ""
 "Provjeri je li uređaj postavljen tako da je vidljiv svim uređajima u blizini"
 
-#: data/resources/ui/window.blp:583
+#: src/window.blp:727
 msgid ""
 "For an Android device, try opening the <b>Quick Share</b> page in the "
 "<b>Files by Google</b> app"
@@ -238,55 +280,68 @@ msgstr ""
 "<b>Files by Google</b>"
 
 #. Translators: Replace "translator-credits" with your names, one name per line
-#: src/application.rs:264
+#: src/application.rs:256
 msgid "translator-credits"
 msgstr "Milo Ivir <mail@milotype.de>"
 
-#: src/application.rs:269
+#: src/application.rs:261
 msgid "Loading logs..."
 msgstr "Učitavanje zapisnika …"
 
-#: src/application.rs:273
+#: src/application.rs:265
 msgid "Similar Projects"
 msgstr "Slični projekti"
 
-#: src/application.rs:293 src/window.rs:1235
+#: src/application.rs:285 src/window.rs:1402
 msgid "Failed to retrieve the logs"
 msgstr "Neuspjelo dohvaćanje zapisnika"
 
-#: src/objects/send_transfer.rs:48 src/widgets/recipient_card.rs:108
-#: src/widgets/recipient_card.rs:147
+#: src/objects/send_transfer.rs:47 src/widgets/recipient_card.rs:116
+#: src/widgets/recipient_card.rs:185
 msgid "Unknown device"
 msgstr "Nepoznat uređaj"
 
-#: src/utils.rs:291
+#: src/tray.rs:32 src/widgets/receive_transfer.rs:669
+#: src/widgets/receive_transfer.rs:813 src/widgets/receive_transfer.rs:819
+msgid "Open"
+msgstr "Otvori"
+
+#: src/tray.rs:40
+msgid "Exit"
+msgstr "Izađi"
+
+#: src/utils.rs:403
+msgid "Unknown"
+msgstr "Nepoznato"
+
+#: src/utils.rs:417 src/utils.rs:422
 msgid "hour"
 msgid_plural "hours"
 msgstr[0] "sat"
 msgstr[1] "sata"
 msgstr[2] "sati"
 
-#: src/utils.rs:293 src/utils.rs:303
+#: src/utils.rs:419 src/utils.rs:430 src/utils.rs:435
 msgid "minute"
 msgid_plural "minutes"
 msgstr[0] "minuta"
 msgstr[1] "minute"
 msgstr[2] "minuta"
 
-#: src/utils.rs:305 src/utils.rs:308
+#: src/utils.rs:432 src/utils.rs:438
 msgid "second"
 msgid_plural "seconds"
 msgstr[0] "sekunda"
 msgstr[1] "sekunde"
 msgstr[2] "sekundi"
 
-#: src/widgets/file_card.rs:116
+#: src/widgets/file_card.rs:117
 msgid "Remove"
 msgstr "Ukloni"
 
 #. Translators: An e.g. "4 Files"
-#: src/widgets/file_card.rs:134 src/widgets/receive_transfer.rs:424
-#: src/window.rs:1624
+#: src/widgets/file_card.rs:135 src/widgets/receive_transfer.rs:430
+#: src/window.rs:1998
 #, rust-format
 msgid "{} File"
 msgid_plural "{} Files"
@@ -294,45 +349,45 @@ msgstr[0] "{} datoteka"
 msgstr[1] "{} datoteke"
 msgstr[2] "{} datoteka"
 
-#: src/widgets/receive_transfer.rs:23
+#: src/widgets/receive_transfer.rs:24
 msgid "Link"
 msgstr "Poveznica"
 
-#: src/widgets/receive_transfer.rs:24
+#: src/widgets/receive_transfer.rs:25
 msgid "Text"
 msgstr "Tekst"
 
-#: src/widgets/receive_transfer.rs:25
+#: src/widgets/receive_transfer.rs:26
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: src/widgets/receive_transfer.rs:64
+#: src/widgets/receive_transfer.rs:68
 msgid "Receiving"
 msgstr "Primanje"
 
-#: src/widgets/receive_transfer.rs:67 src/widgets/receive_transfer.rs:200
-#: src/widgets/recipient_card.rs:311
+#: src/widgets/receive_transfer.rs:71 src/widgets/receive_transfer.rs:206
+#: src/widgets/recipient_card.rs:327
 msgid "Cancel"
 msgstr "Odustani"
 
-#: src/widgets/receive_transfer.rs:149 src/widgets/receive_transfer.rs:445
+#: src/widgets/receive_transfer.rs:153 src/widgets/receive_transfer.rs:451
 msgid "Incoming Transfer"
 msgstr "Dolazni prijenos"
 
-#: src/widgets/receive_transfer.rs:195
+#: src/widgets/receive_transfer.rs:201
 msgid "Receiving..."
 msgstr "Primanje …"
 
-#: src/widgets/receive_transfer.rs:277 src/widgets/receive_transfer.rs:452
+#: src/widgets/receive_transfer.rs:284 src/widgets/receive_transfer.rs:458
 msgid "Decline"
 msgstr "Odbij"
 
-#: src/widgets/receive_transfer.rs:278 src/widgets/receive_transfer.rs:456
+#: src/widgets/receive_transfer.rs:285 src/widgets/receive_transfer.rs:462
 msgid "Accept"
 msgstr "Prihvati"
 
 #. Translators: An e.g. "6 Files (42.3MB)"
-#: src/widgets/receive_transfer.rs:309
+#: src/widgets/receive_transfer.rs:316
 #, rust-format
 msgid "{} file ({})"
 msgid_plural "{} files ({})"
@@ -340,67 +395,62 @@ msgstr[0] "{} datoteka ({})"
 msgstr[1] "{} datoteke ({})"
 msgstr[2] "{} datoteka ({})"
 
-#: src/widgets/receive_transfer.rs:328
+#: src/widgets/receive_transfer.rs:335
 #, rust-format
 msgid "Preview ({})"
 msgstr "Pregled ({})"
 
 #. Translators: This is the pin-code for the transfer
-#: src/widgets/receive_transfer.rs:344 src/widgets/recipient_card.rs:443
+#: src/widgets/receive_transfer.rs:351 src/widgets/recipient_card.rs:459
 #, rust-format
 msgid "Code: {}"
 msgstr "Kod: {}"
 
-#: src/widgets/receive_transfer.rs:406
+#: src/widgets/receive_transfer.rs:412
 msgid "Request timed out"
 msgstr "Vrijeme zahtjeva je isteklo"
 
 #. Translators: This is when some device is sharing files or text
 #. e.g. (Someone's Phone wants to share 4 files)
 #. e.g. (Someone's Phone wants to share "lorem ipsum ...")
-#: src/widgets/receive_transfer.rs:419
+#: src/widgets/receive_transfer.rs:425
 #, rust-format
 msgid "{} wants to share {}"
 msgstr "{} želi dijeliti {}"
 
 #. Translators: {} will be replaced with an estimated remaining time string
 #. e.g. "About 4 minutes 32 seconds left"
-#: src/widgets/receive_transfer.rs:496 src/widgets/recipient_card.rs:474
+#: src/widgets/receive_transfer.rs:502 src/widgets/recipient_card.rs:486
 #, rust-format
 msgid "About {} left"
 msgstr "Preostalo je oko {}"
 
-#: src/widgets/receive_transfer.rs:521
-msgid "Unexpected dissconnection"
+#: src/widgets/receive_transfer.rs:525
+msgid "Unexpected disconnection"
 msgstr "Neočekivani prekid veze"
 
-#: src/widgets/receive_transfer.rs:554
+#: src/widgets/receive_transfer.rs:558
 msgid "Transfer cancelled by sender"
 msgstr "Pošiljatelj je prekinuo prijenos"
 
-#: src/widgets/receive_transfer.rs:601
+#: src/widgets/receive_transfer.rs:605
 msgid "Copy to clipboard"
 msgstr "Kopiraj u međuspremnik"
 
-#: src/widgets/receive_transfer.rs:609
+#: src/widgets/receive_transfer.rs:613
 msgid "Save text as file"
 msgstr "Spremi tekst kao datoteku"
 
-#: src/widgets/receive_transfer.rs:666 src/widgets/receive_transfer.rs:808
-#: src/widgets/receive_transfer.rs:814
-msgid "Open"
-msgstr "Otvori"
-
-#: src/widgets/receive_transfer.rs:760
+#: src/widgets/receive_transfer.rs:765
 #, rust-format
 msgid "Received \"{}\""
 msgstr "Primljeno „{}“"
 
-#: src/widgets/receive_transfer.rs:775
+#: src/widgets/receive_transfer.rs:780
 msgid "Copy"
 msgstr "Kopiraj"
 
-#: src/widgets/receive_transfer.rs:790
+#: src/widgets/receive_transfer.rs:795
 #, rust-format
 msgid "{} file received"
 msgid_plural "{} files received"
@@ -408,27 +458,35 @@ msgstr[0] "Primljena je {} datoteka"
 msgstr[1] "Primljene su {} datoteke"
 msgstr[2] "Primljeno je {} datoteka"
 
-#: src/widgets/recipient_card.rs:222
+#: src/widgets/recipient_card.rs:238
 msgid "Unavailable"
 msgstr "Nedostupno"
 
-#: src/widgets/recipient_card.rs:245
+#: src/widgets/recipient_card.rs:261
 msgid "Queued"
 msgstr "Red čekanja"
 
-#: src/widgets/recipient_card.rs:292
+#: src/widgets/recipient_card.rs:308
 msgid "Retry"
 msgstr "Pokušaj ponovo"
 
-#: src/widgets/recipient_card.rs:437
+#: src/widgets/recipient_card.rs:453
 msgid "Requested"
 msgstr "Zatraženo"
 
-#: src/widgets/recipient_card.rs:500
+#: src/widgets/recipient_card.rs:510
 msgid "Failed"
 msgstr "Neuspjelo"
 
-#: src/widgets/recipient_card.rs:543
+#: src/widgets/recipient_card.rs:553
+msgid "Link sent"
+msgstr "Poveznica je poslana"
+
+#: src/widgets/recipient_card.rs:555
+msgid "Text sent"
+msgstr "Tekst je poslan."
+
+#: src/widgets/recipient_card.rs:560
 #, rust-format
 msgid "Sent {} file"
 msgid_plural "Sent {} files"
@@ -436,27 +494,27 @@ msgstr[0] "Pošalji {} datoteku"
 msgstr[1] "Pošalji {} datoteke"
 msgstr[2] "Pošalji {} datoteka"
 
-#: src/window.rs:508
+#: src/window.rs:545
 msgid "Couldn't update the Nautilus plugin"
 msgstr "Nije bilo moguće aktualizirati dodatak Nautilus"
 
-#: src/window.rs:600 src/window.rs:989
+#: src/window.rs:667 src/window.rs:1076
 msgid "Packet cannot run in the background"
 msgstr "Packet ne može raditi u pozadini"
 
-#: src/window.rs:636
+#: src/window.rs:707
 msgid "Packet cannot run at login"
 msgstr "Packet ne može raditi prilikom prijave"
 
-#: src/window.rs:701
+#: src/window.rs:773
 msgid "Can't rename device during an active transfer"
 msgstr "Nije moguće preimenovati uređaj tijekom aktivnog prijenosa"
 
-#: src/window.rs:842
+#: src/window.rs:913
 msgid "Invalid Port"
 msgstr "Nevažeći priključak"
 
-#: src/window.rs:846
+#: src/window.rs:917
 #, rust-format
 msgid ""
 "The chosen static port \"{}\" is not available. Try a different port above "
@@ -465,31 +523,31 @@ msgstr ""
 "Odabrani statički priključak „{}“ nije dostupan. Pokušaj s jednim drugim "
 "priključkom iznad 1024."
 
-#: src/window.rs:854
+#: src/window.rs:925
 msgid "_Ok"
 msgstr "_U redu"
 
-#: src/window.rs:902
+#: src/window.rs:974
 msgid "Can't access Downloads folder"
 msgstr "Nije moguće pristupiti mapi „Preuzimanja“"
 
-#: src/window.rs:903
+#: src/window.rs:975
 msgid "Pick Folder"
 msgstr "Odaberi mapu"
 
-#: src/window.rs:930
+#: src/window.rs:999
 msgid "Packet wants to run in the background"
 msgstr "Packet želi raditi u pozadini"
 
-#: src/window.rs:1064
+#: src/window.rs:1230
 msgid "Plugin Installed"
 msgstr "Dodatak je instaliran"
 
-#: src/window.rs:1068
+#: src/window.rs:1234
 msgid "Done"
 msgstr "Gotovo"
 
-#: src/window.rs:1084
+#: src/window.rs:1250
 #, rust-format
 msgid ""
 "The plugin was installed successfully, but requires the following packages "
@@ -498,7 +556,7 @@ msgstr ""
 "Dodatak je uspješno instaliran, ali da bi funkcionirao treba sljedeće "
 "pakete: {}"
 
-#: src/window.rs:1100
+#: src/window.rs:1266
 #, rust-format
 msgid ""
 "Package names may vary by distribution, visit <a {}>this link</a> for "
@@ -507,7 +565,7 @@ msgstr ""
 "Imena paketa se mogu razlikovati ovisno o distribuciji, posjeti <a {}>ovu "
 "poveznicu</a> za detalje."
 
-#: src/window.rs:1115
+#: src/window.rs:1281
 msgid ""
 "Once that's done, restart Nautilus (e.g., by logging out and back in) to "
 "load the plugin."
@@ -515,15 +573,15 @@ msgstr ""
 "Nakon što to učiniš, ponovo pokreni Nautilus (npr. odjavom i ponovnim "
 "uključivanjem) kako bi se dodatak učitao."
 
-#: src/window.rs:1125
+#: src/window.rs:1291
 msgid "Installation Failed"
 msgstr "Instalacija nije uspjela"
 
-#: src/window.rs:1129
+#: src/window.rs:1295
 msgid "Close"
 msgstr "Zatvori"
 
-#: src/window.rs:1143
+#: src/window.rs:1309
 msgid ""
 "Plugin installation failed. Make sure the following directory exists and is "
 "accessible by Packet:"
@@ -531,44 +589,44 @@ msgstr ""
 "Instalacija dodatka nije uspjela. Provjeri postoji li sljedeći direktorij i "
 "može li mu se pristupiti putem aplikacije Packet:"
 
-#: src/window.rs:1242
+#: src/window.rs:1411
 msgid "Copied log to clipboard"
 msgstr "Zapis je kopiran u međuspremnik"
 
-#: src/window.rs:1506
+#: src/window.rs:1868
 msgid "Ready"
 msgstr "Spremno"
 
-#: src/window.rs:1513
+#: src/window.rs:1875
 #, rust-format
 msgid "Visible as {:?}"
 msgstr "Vidljivo kao {:?}"
 
-#: src/window.rs:1519
+#: src/window.rs:1881
 msgid "Invisible"
 msgstr "Nevidljivo"
 
-#: src/window.rs:1525
+#: src/window.rs:1887
 msgid "No new devices can share with you"
 msgstr "Nijedan novi uređaj ne može s tobom dijeliti"
 
-#: src/window.rs:1530
+#: src/window.rs:1892
 msgid "Disconnected"
 msgstr "Odspojen"
 
-#: src/window.rs:1536
+#: src/window.rs:1898
 msgid "Connect to Wi-Fi and turn on Bluetooth"
 msgstr "Poveži se s Wi-Fi mrežom i uključi Bluetooth"
 
-#: src/window.rs:1539
+#: src/window.rs:1901
 msgid "Connect to Wi-Fi"
 msgstr "Poveži se s Wi-Fi mrežom"
 
-#: src/window.rs:1542
+#: src/window.rs:1904
 msgid "Turn on Bluetooth"
 msgstr "Uključi Bluetooth"
 
-#: src/window.rs:1615
+#: src/window.rs:1988
 msgid "Couldn't open files"
 msgstr "Nije bilo moguće otvoriti datoteke"
 
@@ -586,7 +644,7 @@ msgstr "Dijeli datoteke na jednostavan način"
 msgid "Gnome;GTK;Quick;Nearby;Share;"
 msgstr "Gnome;GTK;Quick;Nearby;Share;brzo;u blizini;dijeli;"
 
-#. Trasnlators: The gschema strings won't be used in the app directly and aren't a priority
+#. Translators: The gschema strings won't be used in the app directly and aren't a priority
 #: data/io.github.nozwock.Packet.gschema.xml.in:7
 msgid "Window width"
 msgstr "Širina prozora"
@@ -611,7 +669,7 @@ msgstr "Vidljivost uređaja"
 msgid "Download folder"
 msgstr "Preuzmi mapu"
 
-#. Trasnlators: The metainfo strings are for Flathub and aren't a priority
+#. Translators: The metainfo strings are for Flathub and aren't a priority
 #: data/io.github.nozwock.Packet.metainfo.xml.in.in:10
 msgid ""
 "Send and receive files wirelessly with Android devices using Quick Share or "
@@ -628,7 +686,7 @@ msgstr ""
 "Packet zahtijeva uključivanje Bluetootha i povezivanje uređaja na Wi-Fi "
 "mrežu putem mDNS-a."
 
-#. Trasnlators: These are captions for the screenshots on Flathub
+#. Translators: These are captions for the screenshots on Flathub
 #: data/io.github.nozwock.Packet.metainfo.xml.in.in:18
 msgid "Sent Share Request"
 msgstr "Slanje zahtjeva za dijeljenje"
