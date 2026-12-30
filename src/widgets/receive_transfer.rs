@@ -764,7 +764,7 @@ pub fn present_receive_transfer_ui(
                                     formatx!(
                                         gettext("Received \"{}\""),
                                         if text.len() > 48 {
-                                            format!("{}{}", &text[..48], "...")
+                                            format!("{}{}", text.chars().take(48).collect::<String>(), "...")
                                         } else {
                                             text.into()
                                         }
